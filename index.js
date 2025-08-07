@@ -26,6 +26,7 @@ const inventory = [
  * @param {Item[]} items - array of items
  */
 function logNames(items) {
+  items.forEach((item) => console.log(item.name));
   // TODO: use `forEach`
 }
 
@@ -34,6 +35,7 @@ function logNames(items) {
  * @returns {string[]} an array of item names in all uppercase
  */
 function getUppercaseNames(items) {
+  return items.map((item) => item.name.getUppercaseNames);
   // TODO: use `map`
 }
 
@@ -43,6 +45,7 @@ function getUppercaseNames(items) {
  * @returns {Item} - the item in `items` with the given `id`
  */
 function getItemById(items, id) {
+  return items.find((item) => item.id === id);
   // TODO: use `find`
 }
 
