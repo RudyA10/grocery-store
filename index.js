@@ -27,6 +27,7 @@ const inventory = [
  */
 function logNames(items) {
   items.forEach((item) => console.log(item.name));
+
   // TODO: use `forEach`
 }
 
@@ -35,7 +36,7 @@ function logNames(items) {
  * @returns {string[]} an array of item names in all uppercase
  */
 function getUppercaseNames(items) {
-  return items.map((item) => item.name.getUppercaseNames);
+  return items.map((item) => item.name.toUpperCase());
   // TODO: use `map`
 }
 
@@ -55,6 +56,11 @@ function getItemById(items, id) {
  * @returns {number} the price of the item named `name` if found
  */
 function getItemPriceByName(items, name) {
+  for (const fruit of items) {
+    if (fruit.name === name) {
+      return fruit.price;
+    }
+  }
   // TODO: use a loop!
 }
 
@@ -64,6 +70,7 @@ function getItemPriceByName(items, name) {
  * @returns {Item[]} array of items that belong to the given `category`
  */
 function getItemsByCategory(items, category) {
+  return items.filter((input) => input.category === category);
   // TODO: use `filter`
 }
 
@@ -72,6 +79,7 @@ function getItemsByCategory(items, category) {
  * @returns {number} the total quantity of all items
  */
 function countItems(items) {
+  return items.reduce((total, item) => total + item.quantity, 0);
   // TODO: use `reduce`
 }
 
@@ -80,6 +88,11 @@ function countItems(items) {
  * @returns {number} the cost of all given items
  */
 function getTotalPrice(items) {
+  return items.reduce(
+    (totalCost, currentItem) =>
+      totalCost + currentItem.price * currentItem.quantity,
+    0
+  );
   // TODO: use `reduce`
 }
 
